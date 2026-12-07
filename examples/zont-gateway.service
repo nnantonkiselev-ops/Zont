@@ -1,0 +1,24 @@
+[Unit]
+Description=Local ZONT Widget API gateway
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+WorkingDirectory=%h/zont-gateway
+ExecStart=%h/zont-gateway/.venv/bin/python -m gateway --config %h/.config/zont-gateway/config.toml serve
+Restart=on-failure
+RestartSec=15
+UMask=0077
+NoNewPrivileges=yes
+MemoryMax=350M
+TasksMax=48
+StandardOutput=null
+StandardError=journal
+LogRateLimitIntervalSec=30s
+LogRateLimitBurst=10
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,43 @@
+# Example identifiers are fictitious. Use IDs from your controller.
+mode = "read-only"
+client = "operator@example.invalid"
+device_id = 1001
+token_file = "/home/zont/.config/zont-gateway/widget.json"
+access_token_file = "/home/zont/.config/zont-gateway/local.token"
+state_dir = "/home/zont/.local/state/zont-gateway"
+
+port = 18743
+timeout_s = 6
+poll_s = 60
+history_days = 30         # 0 disables periodic collection and persistence
+history_rows = 40000
+log_level = "INFO"        # operational events; control audit remains enabled
+log_bytes = 1048576       # size per file
+log_backups = 3           # in addition to the active file
+
+# Optional telemetry IDs; if omitted, the field is null.
+# room_sensor = 1101
+# flow_sensor = 1102
+# dhw_sensor = 1103
+# modulation_sensor = 1104
+# heat_circuit = 1201
+# dhw_circuit = 1202
+
+# For control: set mode="control", configure both circuit IDs and the
+# sensor that checks controller supply voltage, then allow just the operations needed.
+# power_sensor = 1105
+# power_sensor_name = "Контроль напряжения питания"
+# allow_heat_target = true
+# allow_dhw_target = true
+# allow_heat_modes = true   # only with documented circuit-local mode activation
+# schedule_mode = 1301
+# off_mode = 1302
+# heat_min_c = 30
+# heat_max_c = 60
+# dhw_min_c = 35
+# dhw_max_c = 50
+# max_delta_c = 2
+# approval_ttl_s = 120
+# cooldown_s = 30
+# verify_attempts = 3
+# verify_interval_s = 0.6

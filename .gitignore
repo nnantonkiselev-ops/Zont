@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv*/
+.env*
+.local/
+*.sqlite*
+*.log*
+*.pem
+*.key
+*token*.json
+/config.toml
