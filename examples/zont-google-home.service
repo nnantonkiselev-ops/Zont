@@ -1,0 +1,22 @@
+[Unit]
+Description=Read-only Google Home fulfillment for ZONT
+After=network-online.target zont-gateway.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/zont-gateway
+ExecStart=%h/zont-gateway/.venv/bin/python -m gateway.google_home --config %h/.config/zont-gateway/google-home.toml
+Restart=on-failure
+RestartSec=15
+UMask=0077
+NoNewPrivileges=yes
+MemoryMax=230M
+TasksMax=32
+StandardOutput=null
+StandardError=journal
+LogRateLimitIntervalSec=30s
+LogRateLimitBurst=10
+
+[Install]
+WantedBy=default.target

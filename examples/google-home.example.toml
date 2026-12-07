@@ -1,0 +1,15 @@
+# Synthetic values. You must configure your own confidential OAuth client.
+public_host = "google-home.example.invalid"
+issuer = "https://identity.example.invalid/realms/home"
+introspection_url = "https://identity.example.invalid/realms/home/protocol/openid-connect/token/introspect"
+oauth_client_id = "google-home-link"
+oauth_secret_file = "/home/zont/.config/zont-gateway/google-oauth.secret"
+audience = "zont-fulfillment"
+owner_subject = "replace-with-immutable-oauth-sub"
+agent_id = "replace-with-a-stable-random-identifier"
+scope = "heating.read"
+gateway_token_file = "/home/zont/.config/zont-gateway/local.token"
+gateway_port = 18743
+port = 18744
+max_age_s = 180
+devices = ["zont-room", "zont-flow", "zont-dhw"]
